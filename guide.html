@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부부 윷놀이 사용 안내</title>
+<style>
+  :root {
+    --bg: #faf5ea; --card: #ffffff; --ink: #1f2236; --soft: #555a75; --line: #e3d9c4;
+    --gold: #ffd166; --gold-deep: #7a5a00; --navy: #171a30; --red: #ff4d6d; --dad: #ff6480; --mom: #45b8f2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14172b; --card: #1f2340; --ink: #f3f1ea; --soft: #b9bdd6; --line: #343a63; --gold-deep: #ffd166; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    font-size: 19px; line-height: 1.7; word-break: keep-all;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 28px 18px 64px; }
+  h1 { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+  .lead { font-size: 20px; color: var(--soft); margin: 0 0 20px; }
+  h2 { font-size: 25px; line-height: 1.35; margin: 44px 0 6px; padding-top: 18px; border-top: 3px solid var(--line); }
+  h2 .who { display: inline-block; font-size: 16px; font-weight: 700; padding: 2px 12px; border-radius: 999px; margin-right: 8px; vertical-align: middle; color: #1f2236; }
+  .who.dad { background: var(--dad); } .who.mom { background: var(--mom); } .who.both { background: var(--gold); }
+  h2 + p { margin-top: 4px; color: var(--soft); }
+  h3 { font-size: 21px; margin: 28px 0 0; }
+  ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 16px 0 0; }
+  ol.steps > li {
+    counter-increment: step; position: relative; background: var(--card); border: 1.5px solid var(--line);
+    border-radius: 16px; padding: 16px 16px 16px 64px; margin: 0 0 12px;
+  }
+  ol.steps > li::before {
+    content: counter(step); position: absolute; left: 14px; top: 14px; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--navy); color: #fff; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center;
+  }
+  @media (prefers-color-scheme: dark) { ol.steps > li::before { background: var(--gold); color: #1f2236; } }
+  ol.steps p { margin: 0 0 6px; } ol.steps p:last-child { margin-bottom: 0; }
+  .btn { display: inline-block; background: var(--gold); color: #1f2236; font-weight: 700; padding: 1px 12px; border-radius: 10px; white-space: nowrap; }
+  .btn.plain { background: transparent; color: var(--ink); border: 2px solid var(--soft); }
+  .btn.red { background: var(--red); color: #fff; border-radius: 999px; }
+  .tip { background: var(--card); border: 2px dashed var(--gold-deep); border-radius: 16px; padding: 14px 16px; margin: 14px 0; }
+  .tip b:first-child { color: var(--gold-deep); }
+  .small { font-size: 17px; color: var(--soft); }
+  .toc { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 18px; margin: 0; }
+  .toc ol { margin: 6px 0 0; padding-left: 26px; } .toc a { color: var(--ink); }
+  .gauge { position: relative; height: 26px; border-radius: 999px; background: #0f1226; border: 2px solid #343a63; margin: 12px 0 4px; overflow: hidden; }
+  .gauge i { position: absolute; top: 0; bottom: 0; left: 52%; width: 20%; background: var(--gold); }
+  .gauge b { position: absolute; top: -2px; bottom: -2px; left: 60%; width: 6px; margin-left: -3px; background: #fff; border-radius: 3px; box-shadow: 0 0 0 2px #171a30; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; background: var(--card); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1.5px solid var(--line); vertical-align: top; }
+  th { font-size: 16px; color: var(--soft); } tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+  dl { margin: 12px 0 0; } dt { font-weight: 700; margin-top: 16px; } dd { margin: 2px 0 0; color: var(--soft); }
+  @media print { body { font-size: 15px; background: #fff; } main { padding: 0; } ol.steps > li, .tip, .toc { break-inside: avoid; } h2 { break-after: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>부부 윷놀이 사용 안내</h1>
+  <p class="lead">아빠 폰과 엄마 폰, 두 대로 같이 하는 윷놀이예요. 처음 한 번만 아래 순서대로 맞춰 두면 다음부터는 열기만 하면 돼요.</p>
+
+  <nav class="toc" aria-label="차례">
+    <b>차례</b>
+    <ol>
+      <li><a href="#s1">게임 열기</a></li>
+      <li><a href="#s2">아빠 폰에서 방 만들기</a></li>
+      <li><a href="#s3">엄마 폰에서 들어오기</a></li>
+      <li><a href="#s4">홈 화면에 앱으로 저장하기</a></li>
+      <li><a href="#s5">내 얼굴 사진 넣기</a></li>
+      <li><a href="#s6">윷놀이 하기</a></li>
+      <li><a href="#s7">잘 안 될 때</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="s1"><span class="who both">두 분 다</span>1. 게임 열기</h2>
+  <ol class="steps">
+    <li>
+      <p>자녀가 카카오톡으로 보내 준 <b>게임 주소</b>를 누르세요.</p>
+    </li>
+    <li>
+      <p>남색 화면에 <b>부부 윷놀이</b>라는 큰 글씨가 보이면 잘 열린 거예요.</p>
+    </li>
+  </ol>
+  <div class="tip">
+    <b>알아 두세요.</b> 카카오톡 안에서 열리면 다음에 다시 들어갈 때 PIN을 또 물어볼 수 있어요. 화면 오른쪽 위나 아래의 <b>점 세 개(⋮)</b>를 눌러 <b>다른 브라우저로 열기</b>(아이폰은 <b>Safari로 열기</b>)를 고르면 더 편해요.
+  </div>
+
+  <h2 id="s2"><span class="who dad">아빠 폰</span>2. 방 만들기</h2>
+  <p>방은 한 사람만 만들면 돼요. 여기서는 아빠가 만드는 것으로 설명할게요.</p>
+  <ol class="steps">
+    <li>
+      <p>위쪽에 <span class="btn">새 방 만들기</span>가 노랗게 선택되어 있는지 확인하세요.</p>
+      <p class="small">"방 주소" 칸의 긴 영문 글자는 그대로 두세요.</p>
+    </li>
+    <li>
+      <p><b>PIN</b> 칸에 두 분만 아는 <b>숫자 4~6자리</b>를 넣으세요. 예: 결혼기념일 0512</p>
+      <p class="small">이 숫자는 엄마도 똑같이 넣어야 하니 꼭 기억해 두세요.</p>
+    </li>
+    <li>
+      <p><span class="btn">방 만들고 들어가기</span>를 누르세요.</p>
+    </li>
+    <li>
+      <p><b>"이 폰은 누구 폰인가요?"</b>라는 창이 떠요. 먼저 아래쪽 <span class="btn plain">방 링크 복사</span>를 누르세요.</p>
+      <p class="small">"복사했어요. 상대에게 보내 주세요"로 바뀌면 된 거예요.</p>
+    </li>
+    <li>
+      <p>같은 창에서 <b>아빠</b> 그림을 누르세요. 윷놀이 판이 나와요.</p>
+    </li>
+    <li>
+      <p>카카오톡에서 엄마와의 대화방을 열고, 글 쓰는 칸을 <b>길게 눌러 붙여넣기</b> 한 뒤 보내세요.</p>
+      <p>PIN 숫자는 말로 알려 주세요.</p>
+    </li>
+  </ol>
+  <div class="tip">
+    <b>링크 복사를 깜빡했다면?</b> 판 화면 오른쪽 위 맨 끝의 <b>설정 버튼</b>(줄 세 개 모양)을 누르면 맨 위에 <span class="btn plain">방 링크 복사</span>가 또 있어요.
+  </div>
+
+  <h2 id="s3"><span class="who mom">엄마 폰</span>3. 방에 들어오기</h2>
+  <ol class="steps">
+    <li>
+      <p>아빠가 카카오톡으로 보낸 <b>링크</b>를 누르세요.</p>
+    </li>
+    <li>
+      <p><span class="btn">받은 링크로 입장</span>이 선택되어 있고, 주소 칸은 이미 채워져 있어요. 그대로 두세요.</p>
+    </li>
+    <li>
+      <p><b>방 PIN</b> 칸에 아빠가 정한 숫자를 똑같이 넣으세요.</p>
+    </li>
+    <li>
+      <p><span class="btn">입장하기</span>를 누르세요.</p>
+    </li>
+    <li>
+      <p><b>"이 폰은 누구 폰인가요?"</b> 창에서 <b>엄마</b> 그림을 누르세요.</p>
+      <p class="small">아빠 쪽에 "다른 폰이 접속 중"이라고 보이면 아빠가 이미 들어와 있는 거예요.</p>
+    </li>
+    <li>
+      <p>판 위쪽 가운데에 초록 점과 함께 <b>연결됨</b>이 보이면 준비 끝이에요.</p>
+    </li>
+  </ol>
+  <div class="tip">
+    <b>한 번만 하면 돼요.</b> 다음부터는 같은 주소를 열기만 하면 PIN 없이 바로 들어가요.
+  </div>
+
+  <h2 id="s4"><span class="who both">각자 폰에서</span>4. 홈 화면에 앱으로 저장하기</h2>
+  <p>한 번 저장해 두면 다른 앱처럼 홈 화면의 그림을 눌러 바로 열 수 있어요. 방에 들어간 다음에 하세요.</p>
+
+  <h3>안드로이드 폰 (아빠 폰) · 크롬</h3>
+  <ol class="steps">
+    <li>
+      <p>게임이 <b>크롬</b>에서 열려 있는지 확인하세요. 주소 칸 오른쪽에 <b>점 세 개(⋮)</b>가 있으면 크롬이에요.</p>
+      <p class="small">카카오톡 안에서 열려 있다면 먼저 ⋮ → <b>다른 브라우저로 열기</b>를 누르세요.</p>
+    </li>
+    <li>
+      <p>오른쪽 위 <b>점 세 개(⋮)</b>를 누르세요.</p>
+    </li>
+    <li>
+      <p>목록에서 <span class="btn plain">홈 화면에 추가</span>를 누르세요. 폰에 따라 <span class="btn plain">앱 설치</span>라고 나오기도 해요.</p>
+    </li>
+    <li>
+      <p>확인 창이 뜨면 <span class="btn plain">설치</span> 또는 <span class="btn plain">추가</span>를 누르세요.</p>
+    </li>
+    <li>
+      <p>홈 화면에 <b>윷놀이</b> 그림이 생겨요. 다음부터는 이 그림을 누르면 돼요.</p>
+      <p class="small">홈 화면에 안 보이면 앱 목록(서랍)에서 "윷놀이"를 찾아보세요.</p>
+    </li>
+  </ol>
+
+  <h3>안드로이드 폰 · 삼성 인터넷</h3>
+  <ol class="steps">
+    <li>
+      <p>화면 맨 아래 오른쪽의 <b>줄 세 개(≡)</b>를 누르세요.</p>
+    </li>
+    <li>
+      <p><span class="btn plain">현재 페이지 추가</span>를 누르고 <span class="btn plain">홈 화면</span>을 고르세요.</p>
+    </li>
+    <li>
+      <p><span class="btn plain">추가</span>를 누르면 홈 화면에 그림이 생겨요.</p>
+    </li>
+  </ol>
+
+  <h3>아이폰 · Safari</h3>
+  <ol class="steps">
+    <li>
+      <p>화면 아래 가운데의 <b>공유 버튼</b>(네모에서 화살표가 위로 나온 모양)을 누르세요.</p>
+    </li>
+    <li>
+      <p>목록을 아래로 내려 <span class="btn plain">홈 화면에 추가</span>를 누르고, 오른쪽 위 <span class="btn plain">추가</span>를 누르세요.</p>
+    </li>
+    <li>
+      <p>홈 화면의 그림으로 처음 열 때는 <b>받은 링크와 PIN을 한 번 더</b> 넣어야 해요. 카카오톡의 방 링크를 길게 눌러 복사한 뒤 붙여 넣으세요.</p>
+    </li>
+  </ol>
+  <div class="tip">
+    <b>안드로이드는 다시 입력할 필요가 없어요.</b> 크롬에서 방에 들어간 뒤 저장했다면, 홈 화면 그림으로 열어도 바로 방으로 들어가요.
+  </div>
+
+  <h2 id="s5"><span class="who both">각자 폰에서</span>5. 내 얼굴 사진 넣기</h2>
+  <p>말(캐릭터) 얼굴 자리에 내 사진을 넣을 수 있어요. 안 넣어도 게임은 할 수 있어요.</p>
+  <ol class="steps">
+    <li>
+      <p>판 화면 맨 위 왼쪽에 <b>아빠</b>, <b>엄마</b> 이름이 적힌 칸이 두 개 있어요. <b>내 이름 칸</b>을 누르세요.</p>
+    </li>
+    <li>
+      <p><span class="btn">얼굴 사진 올리기</span>를 누르세요.</p>
+    </li>
+    <li>
+      <p><b>카메라</b>를 고르면 지금 찍고, <b>사진 보관함(갤러리)</b>을 고르면 찍어 둔 사진에서 골라요.</p>
+    </li>
+    <li>
+      <p>사진을 고르면 가운데가 동그랗게 잘려서 캐릭터 얼굴에 들어가요.</p>
+      <p class="small">얼굴이 사진 한가운데에 크게 오도록 찍으면 예쁘게 나와요.</p>
+    </li>
+    <li>
+      <p>마음에 안 들면 <span class="btn">사진 바꾸기</span>, 원래 그림으로 돌아가려면 <span class="btn plain">사진 빼기</span>를 누르세요.</p>
+    </li>
+    <li>
+      <p>같은 창에서 <b>별명</b>(8자까지)과 <b>대표 색</b>도 바꿀 수 있어요. 다 됐으면 창 바깥의 어두운 곳을 눌러 닫으세요.</p>
+    </li>
+  </ol>
+  <div class="tip">
+    <b>사진은 상대 폰에도 바로 보여요.</b> 사진을 고를 때 "사진 접근을 허용할까요?"라고 물으면 <b>허용</b>을 누르세요.
+  </div>
+
+  <h2 id="s6"><span class="who both">같이</span>6. 윷놀이 하기</h2>
+
+  <h3>먼저 할 사람 정하기</h3>
+  <ol class="steps">
+    <li>
+      <p>아빠부터 <span class="btn">선 정하기 던지기</span>를 눌러 한 번씩 던져요.</p>
+    </li>
+    <li>
+      <p>더 높게 나온 사람이 이겨요. 같으면 다시 던져요.</p>
+      <p class="small">낮은 순서: 무효 → 빽도 → 도 → 개 → 걸 → 윷 → 모</p>
+    </li>
+    <li>
+      <p>이긴 사람 폰에 <span class="btn">선 · 먼저</span> <span class="btn plain">후 · 나중에</span>가 떠요. <b>10초 안에</b> 고르세요. 안 고르면 먼저 하게 돼요.</p>
+    </li>
+  </ol>
+
+  <h3>윷 던지는 법</h3>
+  <ol class="steps">
+    <li>
+      <p>내 차례에 <span class="btn">윷 던지기</span>를 누르면 빨간 동그란 버튼이 나와요.</p>
+    </li>
+    <li>
+      <p>빨간 <span class="btn red">꾹!</span> 버튼을 <b>누른 채로</b> 있으면 흰 막대가 좌우로 움직여요.</p>
+      <div class="gauge" aria-hidden="true"><i></i><b></b></div>
+      <p>흰 막대가 <b>금색 칸</b>에 왔을 때 손을 떼세요. 맞추면 윷과 모가 더 잘 나와요.</p>
+      <p class="small">못 맞춰도 윷은 던져져요. 편하게 하세요.</p>
+    </li>
+  </ol>
+
+  <h3>말 옮기는 법</h3>
+  <ol class="steps">
+    <li>
+      <p>던진 결과(도·개·걸·윷·모)가 아래 칸에 쌓여요.</p>
+    </li>
+    <li>
+      <p>새 말을 올리려면 아래 왼쪽의 <b>대기 말</b>을, 판 위의 말을 옮기려면 <b>금색 테두리가 깜빡이는 말</b>을 누르세요.</p>
+    </li>
+    <li>
+      <p>갈 자리에 흐릿한 말이 보여요. 그 자리를 한 번 더 누르거나 <span class="btn">여기로 이동</span>을 누르면 옮겨져요.</p>
+    </li>
+    <li>
+      <p>윷을 던진 뒤 <b>20초 안에</b> 말을 옮겨야 해요. 시간이 지나면 상대 차례로 넘어가요.</p>
+    </li>
+  </ol>
+
+  <h3>꼭 알아 둘 규칙</h3>
+  <table>
+    <tr><th>상황</th><th>어떻게 되나요</th></tr>
+    <tr><td>윷·모</td><td>한 번 더 던져요.</td></tr>
+    <tr><td>상대 말 잡기</td><td>상대 말이 처음으로 돌아가고, 한 번 더 던져요.</td></tr>
+    <tr><td>내 말 업기</td><td>같은 칸에 내 말이 모이면 함께 움직여요. 말 옆에 ×2처럼 숫자가 떠요.</td></tr>
+    <tr><td>빽도</td><td>뒤로 한 칸 가요. 갈림길에서는 물러날 칸을 골라요.</td></tr>
+    <tr><td>무효</td><td>윷가락이 밖으로 나간 거예요. 그 차례에 쌓아 둔 결과가 다 사라지고 상대 차례가 돼요.</td></tr>
+    <tr><td>이기는 법</td><td>말 4개를 먼저 다 돌려서 <b>완주</b>시키면 이겨요.</td></tr>
+  </table>
+
+  <h3>이긴 뒤</h3>
+  <ol class="steps">
+    <li>
+      <p>이긴 사람이 <b>미션 룰렛</b>을 돌려요. "어깨 안마 10분" 같은 미션이 나와요.</p>
+    </li>
+    <li>
+      <p>나온 미션은 쿠폰으로 저장돼요. 위쪽 <b>트로피 버튼</b>을 누르면 쿠폰과 전적을 볼 수 있어요.</p>
+    </li>
+    <li>
+      <p><span class="btn">한 판 더</span>를 누르면 새 판이 시작돼요.</p>
+    </li>
+  </ol>
+  <div class="tip">
+    <b>아래 말풍선 버튼</b>(이지ㅋ, 컷, 빨리하소~, 주작이여~)을 누르면 상대 폰 화면에 말풍선이 날아가요. 소리가 시끄러우면 위쪽 <b>스피커 버튼</b>으로 끌 수 있어요.
+  </div>
+
+  <h2 id="s7">7. 잘 안 될 때</h2>
+  <dl>
+    <dt>"방을 찾지 못했어요"라고 나와요</dt>
+    <dd>PIN 숫자가 다르거나 링크가 잘린 경우예요. 아빠가 정한 PIN을 다시 확인하고, 카카오톡의 링크를 다시 눌러 들어오세요.</dd>
+    <dt>버튼이 "상대 차례예요"로 회색이에요</dt>
+    <dd>지금은 상대가 던질 차례예요. 판 바로 아래에 색 글씨로 적힌 이름이 지금 차례인 사람이에요.</dd>
+    <dt>내 폰에서 내 차례인데 안 눌려요</dt>
+    <dd>폰 역할이 바뀌었을 수 있어요. 오른쪽 위 설정 버튼 → <span class="btn plain">역할 바꾸기</span>에서 내 그림을 다시 고르세요.</dd>
+    <dt>위쪽에 "재연결 중"이라고 떠요</dt>
+    <dd>인터넷이 잠깐 끊긴 거예요. 와이파이나 데이터를 확인하고 잠시 기다리면 "연결됨"으로 돌아와요.</dd>
+    <dt>열 때마다 PIN을 물어봐요</dt>
+    <dd>카카오톡 안에서 열어서 그래요. 1번의 "다른 브라우저로 열기"로 열어서 PIN을 한 번 더 넣고, 4번대로 홈 화면에 저장해 두세요.</dd>
+    <dt>상대 폰이 꺼졌는데 계속 하고 싶어요</dt>
+    <dd>설정 버튼 → <b>1기기 모드</b>를 켜면 한 폰에서 두 사람 것을 다 누를 수 있어요.</dd>
+    <dt>사진이 안 올라가요</dt>
+    <dd>다른 사진으로 다시 골라 보세요. 화면을 캡처한 사진이나 아주 오래된 사진은 안 읽힐 때가 있어요.</dd>
+  </dl>
+</main>
+</body>
+</html>
