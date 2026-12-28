@@ -1,0 +1,32 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$roomId": {
+        "$pinHash": {
+          ".read": "$roomId.length >= 16 && $roomId.length <= 64 && $pinHash.length === 64",
+          ".write": "$roomId.length >= 16 && $roomId.length <= 64 && $pinHash.length === 64",
+          "meta": { ".validate": "newData.hasChildren(['createdAt'])" },
+          "gameState": { ".validate": "newData.hasChildren(['gameId', 'phase', 'turn'])" },
+          "profiles": {
+            "$i": { ".validate": "$i === '0' || $i === '1'" }
+          },
+          "settings": {
+            "missions": {},
+            "placeNames": {},
+            "$other": { ".validate": false }
+          },
+          "hallOfFame": {},
+          "coupons": {
+            "$id": { ".validate": "newData.hasChildren(['text', 'from', 'to'])" }
+          },
+          "rouletteEvent": { ".validate": "newData.hasChildren(['gameId', 'selectedIndex', 'status'])" },
+          "reactionEvent": {},
+          "presence": {},
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
