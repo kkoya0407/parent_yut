@@ -7,7 +7,7 @@
 <style>
   :root {
     --bg: #faf5ea; --card: #ffffff; --ink: #1f2236; --soft: #555a75; --line: #e3d9c4;
-    --gold: #ffd166; --gold-deep: #7a5a00; --navy: #171a30; --red: #ff4d6d; --dad: #ff6480; --mom: #45b8f2;
+    --gold: #ffd166; --gold-deep: #7a5a00; --navy: #171a30; --dad: #ff6480; --mom: #45b8f2;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #14172b; --card: #1f2340; --ink: #f3f1ea; --soft: #b9bdd6; --line: #343a63; --gold-deep: #ffd166; }
@@ -40,15 +40,11 @@
   ol.steps p { margin: 0 0 6px; } ol.steps p:last-child { margin-bottom: 0; }
   .btn { display: inline-block; background: var(--gold); color: #1f2236; font-weight: 700; padding: 1px 12px; border-radius: 10px; white-space: nowrap; }
   .btn.plain { background: transparent; color: var(--ink); border: 2px solid var(--soft); }
-  .btn.red { background: var(--red); color: #fff; border-radius: 999px; }
   .tip { background: var(--card); border: 2px dashed var(--gold-deep); border-radius: 16px; padding: 14px 16px; margin: 14px 0; }
   .tip b:first-child { color: var(--gold-deep); }
   .small { font-size: 17px; color: var(--soft); }
   .toc { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 18px; margin: 0; }
   .toc ol { margin: 6px 0 0; padding-left: 26px; } .toc a { color: var(--ink); }
-  .gauge { position: relative; height: 26px; border-radius: 999px; background: #0f1226; border: 2px solid #343a63; margin: 12px 0 4px; overflow: hidden; }
-  .gauge i { position: absolute; top: 0; bottom: 0; left: 52%; width: 20%; background: var(--gold); }
-  .gauge b { position: absolute; top: -2px; bottom: -2px; left: 60%; width: 6px; margin-left: -3px; background: #fff; border-radius: 3px; box-shadow: 0 0 0 2px #171a30; }
   table { width: 100%; border-collapse: collapse; margin: 12px 0; background: var(--card); border-radius: 12px; overflow: hidden; }
   th, td { text-align: left; padding: 10px 12px; border-bottom: 1.5px solid var(--line); vertical-align: top; }
   th { font-size: 16px; color: var(--soft); } tr:last-child td { border-bottom: 0; }
@@ -115,7 +111,7 @@
     </li>
   </ol>
   <div class="tip">
-    <b>링크 복사를 깜빡했다면?</b> 판 화면 오른쪽 위 맨 끝의 <b>설정 버튼</b>(줄 세 개 모양)을 누르면 맨 위에 <span class="btn plain">방 링크 복사</span>가 또 있어요.
+    <b>링크 복사를 깜빡했다면?</b> 판 화면 오른쪽 위 맨 끝의 <b>설정 버튼</b>(가로줄 두 개에 동그라미가 달린 모양)을 누르면 맨 위에 <span class="btn plain">방 링크 복사</span>가 또 있어요.
   </div>
 
   <h2 id="s3"><span class="who mom">엄마 폰</span>3. 방에 들어오기</h2>
@@ -137,7 +133,7 @@
       <p class="small">아빠 쪽에 "다른 폰이 접속 중"이라고 보이면 아빠가 이미 들어와 있는 거예요.</p>
     </li>
     <li>
-      <p>판 위쪽 가운데에 초록 점과 함께 <b>연결됨</b>이 보이면 준비 끝이에요.</p>
+      <p>판 왼쪽 위에 초록 점과 함께 <b>연결됨</b>이 보이면 준비 끝이에요.</p>
     </li>
   </ol>
   <div class="tip">
@@ -217,7 +213,7 @@
       <p>마음에 안 들면 <span class="btn">사진 바꾸기</span>, 원래 그림으로 돌아가려면 <span class="btn plain">사진 빼기</span>를 누르세요.</p>
     </li>
     <li>
-      <p>같은 창에서 <b>별명</b>(8자까지)과 <b>대표 색</b>도 바꿀 수 있어요. 다 됐으면 창 바깥의 어두운 곳을 눌러 닫으세요.</p>
+      <p>같은 창에서 <b>별명</b>(8자까지)과 <b>옷</b>, <b>대표 색</b>도 바꿀 수 있어요. 옷에는 한복이 세 가지 있어요. 다 됐으면 창 바깥의 어두운 곳을 눌러 닫으세요.</p>
     </li>
   </ol>
   <div class="tip">
@@ -243,13 +239,11 @@
   <h3>윷 던지는 법</h3>
   <ol class="steps">
     <li>
-      <p>내 차례에 <span class="btn">윷 던지기</span>를 누르면 빨간 동그란 버튼이 나와요.</p>
+      <p>내 차례가 되면 아래쪽 <span class="btn">윷 던지기</span>가 노랗게 켜져요. <b>한 번만 누르면</b> 바로 던져져요.</p>
+      <p class="small">꾹 누르고 있을 필요 없어요. 가볍게 누르세요.</p>
     </li>
     <li>
-      <p>빨간 <span class="btn red">꾹!</span> 버튼을 <b>누른 채로</b> 있으면 흰 막대가 좌우로 움직여요.</p>
-      <div class="gauge" aria-hidden="true"><i></i><b></b></div>
-      <p>흰 막대가 <b>금색 칸</b>에 왔을 때 손을 떼세요. 맞추면 윷과 모가 더 잘 나와요.</p>
-      <p class="small">못 맞춰도 윷은 던져져요. 편하게 하세요.</p>
+      <p>윷이나 모가 나오면 <span class="btn">윷 던지기</span>를 한 번 더 누르세요.</p>
     </li>
   </ol>
 
@@ -259,7 +253,7 @@
       <p>던진 결과(도·개·걸·윷·모)가 아래 칸에 쌓여요.</p>
     </li>
     <li>
-      <p>새 말을 올리려면 아래 왼쪽의 <b>대기 말</b>을, 판 위의 말을 옮기려면 <b>금색 테두리가 깜빡이는 말</b>을 누르세요.</p>
+      <p>새 말을 올리려면 아래 왼쪽의 <b>대기 말</b>을, 판 위의 말을 옮기려면 <b>빨간 테두리가 깜빡이는 말</b>을 누르세요.</p>
     </li>
     <li>
       <p>갈 자리에 흐릿한 말이 보여요. 그 자리를 한 번 더 누르거나 <span class="btn">여기로 이동</span>을 누르면 옮겨져요.</p>
@@ -286,14 +280,14 @@
       <p>이긴 사람이 <b>미션 룰렛</b>을 돌려요. "어깨 안마 10분" 같은 미션이 나와요.</p>
     </li>
     <li>
-      <p>나온 미션은 쿠폰으로 저장돼요. 위쪽 <b>트로피 버튼</b>을 누르면 쿠폰과 전적을 볼 수 있어요.</p>
+      <p>나온 미션은 쿠폰으로 저장돼요. 위쪽 <b>복주머니 버튼</b>을 누르면 쿠폰과 전적을 볼 수 있어요.</p>
     </li>
     <li>
       <p><span class="btn">한 판 더</span>를 누르면 새 판이 시작돼요.</p>
     </li>
   </ol>
   <div class="tip">
-    <b>아래 말풍선 버튼</b>(이지ㅋ, 컷, 빨리하소~, 주작이여~)을 누르면 상대 폰 화면에 말풍선이 날아가요. 소리가 시끄러우면 위쪽 <b>스피커 버튼</b>으로 끌 수 있어요.
+    <b>맨 아래 도발하기 버튼</b>을 누르면 "식은 죽 먹기지~", "어림없지!" 같은 말 여섯 가지가 나와요. 하나를 고르면 상대 폰 화면에 말풍선이 날아가요. 소리가 시끄러우면 판 오른쪽 아래의 <b>스피커 버튼</b>을 누르세요. 전체 소리와 배경음악을 따로 끌 수 있어요.
   </div>
 
   <h2 id="s7">7. 잘 안 될 때</h2>

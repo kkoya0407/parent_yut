@@ -1,8 +1,8 @@
-﻿/*
+/*
  * 서비스 워커: 앱 껍데기(HTML, 스크립트, 글꼴)를 저장해 두어 다시 열 때 빠르게 뜨고 홈 화면 앱으로 설치할 수 있게 한다.
  * 게임 데이터(Firebase)는 건드리지 않는다. 파일을 고쳐 배포했는데 예전 화면이 보이면 VERSION 을 올리면 된다.
  */
-const VERSION = 'yut-v3-11';
+const VERSION = 'family-yut-v3';
 const SHELL = ['./', 'index.html', 'firebase-config.js', 'manifest.json', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 const CDN_HOSTS = ['cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'cdn.tailwindcss.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
